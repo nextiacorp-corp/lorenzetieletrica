@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LORENZETI — Soluções Elétricas | Nova Prata/RS e Região</title>
+  <meta name="description" content="Luan Lorenzeti: mais de 10 anos em elétrica residencial, industrial e automação para avicultura e suinocultura em Nova Prata/RS e Região." />
+
+  <!-- Tipografia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#061322',
+              graphite: '#0D1117',
+              surface: '#0C1A2B',
+              gold: '#F5B700',
+              goldLight: '#FFE24A',
+              silver: '#B8C2CC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilo base e texturas sutis inspiradas na identidade da marca */
+    body {
+      background-color: #061322;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(245, 183, 0, 0.10), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(184, 194, 204, 0.08), transparent 45%),
+        linear-gradient(to bottom, rgba(6, 19, 34, 0.72), rgba(13, 17, 23, 0.98));
+    }
+
+    .metallic-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCE3EA 45%, #8E9AA6 52%, #E5ECF2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(90deg, #F5B700 0%, #FFE24A 55%, #F5B700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(16, 33, 54, 0.86) 0%, rgba(13, 17, 23, 0.95) 100%);
+      border: 1px solid rgba(184, 194, 204, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(245, 183, 0, 0.48);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(245, 183, 0, 0.18);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FFE24A 0%, #F5B700 55%, #D99B00 100%);
+      color: #061322;
+      box-shadow: 0 10px 28px rgba(245, 183, 0, 0.28);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-brand-gold selection:text-brand-navy">
+
+  <!-- Cabeçalho fixo responsivo -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-navy/85 border-b border-brand-silver/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Marca + SVG vetorial do raio/L -->
+      <a href="#topo" class="flex items-center gap-3 min-w-0 group">
+        <svg class="w-11 h-11 shrink-0 drop-shadow-[0_0_12px_rgba(245,183,0,0.35)]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="45%" stop-color="#B8C2CC" />
+              <stop offset="100%" stop-color="#556270" />
+            </linearGradient>
+            <linearGradient id="boltGrad" x1="0" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#FFE24A" />
+              <stop offset="60%" stop-color="#F5B700" />
+              <stop offset="100%" stop-color="#C98700" />
+            </linearGradient>
+          </defs>
+          <!-- Estrutura L metálica -->
+          <path d="M18 8H33L24 41H54L49 54H6L18 8Z" fill="url(#metalGrad)" />
+          <!-- Raio central -->
+          <path d="M44 4L25 31H36L28 60L55 27H42L52 4H44Z" fill="url(#boltGrad)" />
+        </svg>
+        <div class="leading-tight truncate">
+          <span class="block text-lg sm:text-xl font-black tracking-wider metallic-text">LORENZETI</span>
+          <span class="block text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">Soluções Elétricas</span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-brand-silver">
+        <a href="#sobre" class="hover:text-brand-goldLight transition-colors">Sobre</a>
+        <a href="#servicos" class="hover:text-brand-goldLight transition-colors">Serviços</a>
+        <a href="#regiao" class="hover:text-brand-goldLight transition-colors">Região</a>
+        <a href="#orcamento" class="hover:text-brand-goldLight transition-colors">Orçamento</a>
+      </nav>
+
+      <!-- Ação + Menu Mobile -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="https://wa.me/5554996301181?text=Ol%C3%A1%20Luan%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20da%20Lorenzeti%20Solu%C3%A7%C3%B5es%20El%C3%A9tricas."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all whitespace-nowrap"
+        >
+          <span>WhatsApp</span>
+        </a>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          class="lg:hidden p-2.5 rounded-xl border border-brand-silver/20 text-brand-silver hover:text-white hover:border-brand-gold/50 transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-brand-silver/15 bg-brand-graphite/95">
+      <div class="px-4 py-4 flex flex-col gap-2 text-sm font-medium">
+        <a href="#sobre" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/5 text-brand-silver hover:text-brand-goldLight">Sobre o Luan</a>
+        <a href="#servicos" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/5 text-brand-silver hover:text-brand-goldLight">Serviços Especializados</a>
+        <a href="#regiao" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/5 text-brand-silver hover:text-brand-goldLight">Nova Prata/RS e Região</a>
+        <a href="#orcamento" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-white/5 text-brand-silver hover:text-brand-goldLight">Solicitar Orçamento</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- (1) HERO -->
+    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/35 text-brand-goldLight text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+            +10 anos de experiência • Nova Prata/RS e Região
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
+            Energia segura, <span class="gold-gradient-text">soluções elétricas</span> que não param.
+          </h1>
+
+          <p class="text-base sm:text-lg text-brand-silver leading-relaxed max-w-2xl">
+            Atendimento técnico especializado com <strong class="text-white">Luan Lorenzeti</strong> em elétrica residencial, sistemas industriais e automação para avicultura e suinocultura — com foco em norma, diagnóstico preciso e continuidade operacional.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a
+              href="https://wa.me/5554996301181?text=Ol%C3%A1%20Luan%2C%20preciso%20de%20atendimento%20el%C3%A9trico%20em%20Nova%20Prata%20e%20regi%C3%A3o."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-gold px-6 py-4 rounded-xl font-bold text-center text-sm sm:text-base transition-all"
+            >
+              Chamar no WhatsApp • (54) 99630-1181
+            </a>
+            <a
+              href="#orcamento"
+              class="px-6 py-4 rounded-xl font-semibold text-center text-sm sm:text-base border border-brand-silver/30 text-white hover:border-brand-gold hover:text-brand-goldLight bg-white/5 transition-all"
+            >
+              Montar orçamento rápido
+            </a>
+          </div>
+
+          <!-- Indicadores rápidos -->
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-brand-silver/15 max-w-xl">
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-brand-goldLight">+10</p>
+              <p class="text-xs text-brand-silver">Anos de atuação</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-white">3</p>
+              <p class="text-xs text-brand-silver">Segmentos técnicos</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-black text-brand-gold">24/7*</p>
+              <p class="text-xs text-brand-silver">Foco em urgências</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão de destaque técnico -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-brand-gold/15 blur-3xl pointer-events-none"></div>
+            <div class="flex items-center justify-between gap-4 pb-5 border-b border-brand-silver/15">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Responsável Técnico</p>
+                <h2 class="text-2xl font-extrabold text-white mt-0.5">Luan Lorenzeti</h2>
+                <p class="text-sm text-brand-silver">Eletricista Residencial, Industrial e Agro</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-gold/15 border border-brand-gold/40 flex items-center justify-center text-brand-goldLight shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 py-6 text-sm text-brand-silver">
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-gold shrink-0"></span>
+                <span><strong class="text-white">Proteção e conformidade:</strong> DR, DPS, quadros e fiação dimensionada.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-gold shrink-0"></span>
+                <span><strong class="text-white">Máquinas e comandos:</strong> manutenção preventiva e corretiva sem improviso.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1 w-2 h-2 rounded-full bg-brand-gold shrink-0"></span>
+                <span><strong class="text-white">Granjas conectadas:</strong> ninhos, ventilação, alimentação e cortinas.</span>
+              </li>
+            </ul>
+
+            <div class="rounded-2xl bg-brand-navy/90 border border-brand-silver/15 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-brand-silver">Atendimento direto</p>
+                <p class="text-base font-bold text-brand-goldLight">(54) 99630-1181</p>
+              </div>
+              <a href="#orcamento" class="text-xs font-bold uppercase tracking-wider px-3.5 py-2 rounded-lg bg-white/10 hover:bg-brand-gold hover:text-brand-navy transition-colors">
+                Orçar agora
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (2) SOBRE PROFISSIONAL -->
+    <section id="sobre" class="py-16 sm:py-24 border-t border-brand-silver/10 bg-brand-graphite/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Avatar circular estilo currículo -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border-brand-gold/30 flex items-center gap-5">
+              <div class="relative shrink-0">
+                <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-[#F5B700] bg-brand-navy shadow-[0_0_24px_rgba(245,183,0,0.22)]">
+                  <img
+                    id="luanAvatarImg"
+                    src="Gemini_Generated_Image_77ea014aa7b83be9_2.jpeg"
+                    alt="Luan Lorenzeti — Eletricista em Nova Prata/RS e Região"
+                    class="w-full h-full rounded-full object-cover object-top"
+                  />
+                  <!-- Fallback vetorial SVG caso o arquivo não esteja no mesmo diretório -->
+                  <div id="luanAvatarFallback" class="hidden w-full h-full rounded-full bg-brand-navy flex items-center justify-center">
+                    <svg class="w-20 h-20 text-brand-goldLight" viewBox="0 0 120 120" fill="none" aria-label="Iniciais Luan Lorenzeti">
+                      <circle cx="60" cy="60" r="56" fill="#0C1A2B" stroke="#F5B700" stroke-opacity="0.35" stroke-width="2" />
+                      <circle cx="60" cy="46" r="18" fill="#B8C2CC" fill-opacity="0.3" stroke="#DCE3EA" stroke-width="2" />
+                      <path d="M28 98C33 80 45 72 60 72C75 72 87 80 92 98" fill="#B8C2CC" fill-opacity="0.22" stroke="#DCE3EA" stroke-width="2" stroke-linecap="round" />
+                      <path d="M88 22L74 44H84L75 66L100 38H88L98 22H88Z" fill="#F5B700" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="min-w-0 space-y-1.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-[11px] font-black uppercase tracking-wider text-brand-goldLight">
+                  +10 anos de atuação
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-tight">Luan Lorenzeti</h3>
+                <p class="text-xs sm:text-sm text-brand-silver">Eletricista • Nova Prata/RS</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Sobre o Profissional</span>
+              <h2 class="text-3xl sm:text-4xl font-black tracking-tight">
+                Mais de <span class="gold-gradient-text">10 anos</span> resolvendo falhas críticas em campo.
+              </h2>
+              <p class="text-sm text-brand-silver">
+                Baseado em <strong class="text-white">Nova Prata/RS</strong>, o trabalho alia leitura técnica, organização de painéis e resposta ágil para evitar paradas caras.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-9 space-y-5 text-brand-silver leading-relaxed">
+            <div class="p-4 rounded-2xl bg-brand-navy/80 border border-brand-silver/15">
+              <p class="text-sm font-bold text-white">Compromisso regional</p>
+              <p class="text-xs text-brand-silver mt-1">Presença constante em Nova Prata/RS e municípios vizinhos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (3) 3 PILARES DE SERVIÇOS -->
+    <section id="servicos" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Serviços Especializados</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-2">
+            Três frentes técnicas sob a mesma responsabilidade
+          </h2>
+          <p class="text-brand-silver mt-3">
+            Do projeto e execução residencial até a continuidade de plantas industriais e aviários/pocilgas.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-7">
+          <!-- Pilar 1: Residencial -->
+          <article class="glass-card rounded-3xl p-7 flex flex-col justify-between transition-all reveal">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-gold/15 border border-brand-gold/35 flex items-center justify-center text-brand-goldLight mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-extrabold text-white">Elétrica Residencial</h3>
+              <p class="text-sm text-brand-silver mt-2">
+                Toda a fiação elétrica para casas, apartamentos e prédios com foco em segurança e durabilidade.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-brand-silver">
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Fiação completa de casas, apartamentos e prédios</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Bombas de água e pressurização</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Sistemas de portões elétricos</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Projetos e instalações de iluminação</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Dispositivos de proteção: DR e DPS</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-service="Elétrica Residencial"
+              class="select-service-btn mt-7 w-full py-3 rounded-xl border border-brand-gold/40 text-brand-goldLight font-semibold text-sm hover:bg-brand-gold hover:text-brand-navy transition-colors"
+            >
+              Selecionar no orçamento
+            </button>
+          </article>
+
+          <!-- Pilar 2: Industrial -->
+          <article class="glass-card rounded-3xl p-7 flex flex-col justify-between transition-all reveal border-brand-gold/35">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-brand-gold/15 border border-brand-gold/35 flex items-center justify-center text-brand-goldLight">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-gold/15 text-brand-goldLight">Alta carga</span>
+              </div>
+              <h3 class="text-2xl font-extrabold text-white">Elétrica Industrial</h3>
+              <p class="text-sm text-brand-silver mt-2">
+                Abrange tudo da elétrica residencial, somado a automação e suporte contínuo de equipamentos.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-brand-silver">
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Tudo da residencial (fiação, bombas, DR, DPS)</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Sistemas de comandos elétricos e painéis</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Manutenção preventiva de máquinas</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Manutenção corretiva e diagnóstico de falhas</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-service="Elétrica Industrial"
+              class="select-service-btn mt-7 w-full py-3 rounded-xl border border-brand-gold/40 text-brand-goldLight font-semibold text-sm hover:bg-brand-gold hover:text-brand-navy transition-colors"
+            >
+              Selecionar no orçamento
+            </button>
+          </article>
+
+          <!-- Pilar 3: Avicultura & Suinocultura -->
+          <article class="glass-card rounded-3xl p-7 flex flex-col justify-between transition-all reveal">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-gold/15 border border-brand-gold/35 flex items-center justify-center text-brand-goldLight mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-extrabold text-white">Avicultura &amp; Suinocultura</h3>
+              <p class="text-sm text-brand-silver mt-2">
+                Manutenção elétrica e automação para granjas com foco em bem-estar animal e produtividade.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-brand-silver">
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Ninhos automáticos</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Sistemas de ventilação e exaustão</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Sistemas de alimentação automatizados</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Automação de cortinas</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-brand-gold font-bold">•</span><span>Manutenção preventiva e corretiva</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-service="Avicultura & Suinocultura"
+              class="select-service-btn mt-7 w-full py-3 rounded-xl border border-brand-gold/40 text-brand-goldLight font-semibold text-sm hover:bg-brand-gold hover:text-brand-navy transition-colors"
+            >
+              Selecionar no orçamento
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- (4) ATENDIMENTO REGIONAL -->
+    <section id="regiao" class="py-16 sm:py-20 border-y border-brand-silver/10 bg-brand-navy/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="glass-card rounded-3xl p-7 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Área de Cobertura</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">
+              Atendimento em <span class="gold-gradient-text">Nova Prata/RS e Região</span>
+            </h2>
+            <p class="text-sm sm:text-base text-brand-silver leading-relaxed">
+              Deslocamento ágil para residências, condomínios, indústrias e propriedades rurais da Serra Gaúcha e Campos de Cima da Serra. Consulte disponibilidade para o seu município.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-brand-navy border border-brand-silver/20 text-xs sm:text-sm font-medium text-white">Nova Prata/RS</span>
+            <span class="px-3.5 py-2 rounded-xl bg-brand-navy border border-brand-silver/20 text-xs sm:text-sm font-medium text-brand-silver">Protásio Alves</span>
+            <span class="px-3.5 py-2 rounded-xl bg-brand-navy border border-brand-silver/20 text-xs sm:text-sm font-medium text-brand-silver">Vista Alegre do Prata</span>
+            <span class="px-3.5 py-2 rounded-xl bg-brand-navy border border-brand-silver/20 text-xs sm:text-sm font-medium text-brand-silver">Guabiju</span>
+            <span class="px-3.5 py-2 rounded-xl bg-brand-navy border border-brand-silver/20 text-xs sm:text-sm font-medium text-brand-silver">Paraí</span>
+            <span class="px-3.5 py-2 rounded-xl bg-brand-navy border border-brand-silver/20 text-xs sm:text-sm font-medium text-brand-silver">Nova Araçá</span>
+            <span class="px-3.5 py-2 rounded-xl bg-brand-gold/15 border border-brand-gold/40 text-xs sm:text-sm font-semibold text-brand-goldLight">E arredores</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (5) FORMULÁRIO INTERATIVO DE ORÇAMENTO PARA WHATSAPP -->
+    <section id="orcamento" class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Orçamento Rápido</span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-2">
+            Monte sua solicitação para o WhatsApp
+          </h2>
+          <p class="text-brand-silver mt-2 text-sm sm:text-base">
+            Preencha os dados abaixo para gerar uma mensagem organizada e enviar direto para o Luan.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8">
+          <form id="quoteForm" class="lg:col-span-7 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-brand-silver mb-1.5">Seu nome *</label>
+                <input id="clientName" name="clientName" type="text" required placeholder="Ex.: Marcos Silva"
+                  class="w-full px-4 py-3 rounded-xl bg-brand-navy/90 border border-brand-silver/20 text-white placeholder:text-brand-silver/45 focus:outline-none focus:border-brand-gold" />
+              </div>
+              <div>
+                <label for="clientCity" class="block text-xs font-semibold uppercase tracking-wider text-brand-silver mb-1.5">Cidade / Localidade *</label>
+                <input id="clientCity" name="clientCity" type="text" required placeholder="Ex.: Nova Prata/RS"
+                  class="w-full px-4 py-3 rounded-xl bg-brand-navy/90 border border-brand-silver/20 text-white placeholder:text-brand-silver/45 focus:outline-none focus:border-brand-gold" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="serviceArea" class="block text-xs font-semibold uppercase tracking-wider text-brand-silver mb-1.5">Área do serviço</label>
+                <select id="serviceArea" name="serviceArea"
+                  class="w-full px-4 py-3 rounded-xl bg-brand-navy/90 border border-brand-silver/20 text-white focus:outline-none focus:border-brand-gold">
+                  <option value="Elétrica Residencial">Elétrica Residencial</option>
+                  <option value="Elétrica Industrial">Elétrica Industrial</option>
+                  <option value="Avicultura & Suinocultura">Avicultura &amp; Suinocultura</option>
+                </select>
+              </div>
+              <div>
+                <label for="urgency" class="block text-xs font-semibold uppercase tracking-wider text-brand-silver mb-1.5">Tipo / Urgência</label>
+                <select id="urgency" name="urgency"
+                  class="w-full px-4 py-3 rounded-xl bg-brand-navy/90 border border-brand-silver/20 text-white focus:outline-none focus:border-brand-gold">
+                  <option value="Orçamento programado">Orçamento programado</option>
+                  <option value="Manutenção preventiva">Manutenção preventiva</option>
+                  <option value="Manutenção corretiva / Urgência">Manutenção corretiva / Urgência</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="details" class="block text-xs font-semibold uppercase tracking-wider text-brand-silver mb-1.5">Detalhes do serviço</label>
+              <textarea id="details" name="details" rows="4" placeholder="Ex.: Quadro com DR/DPS, bomba d'água, comando de motor ou ventilação/cortinas de aviário..."
+                class="w-full px-4 py-3 rounded-xl bg-brand-navy/90 border border-brand-silver/20 text-white placeholder:text-brand-silver/45 focus:outline-none focus:border-brand-gold"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="btn-gold flex-1 py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base transition-all">
+                Enviar orçamento no WhatsApp
+              </button>
+              <button type="button" id="copyBtn" class="py-3.5 px-5 rounded-xl border border-brand-silver/25 text-brand-silver hover:text-white hover:border-brand-gold text-sm font-semibold transition-colors">
+                Copiar texto
+              </button>
+            </div>
+            <p id="feedbackMsg" class="text-xs text-brand-goldLight min-h-[1.25rem]" role="status"></p>
+          </form>
+
+          <!-- Prévia da mensagem -->
+          <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-brand-navy/95 border border-brand-silver/15 p-5">
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-brand-silver/15">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">Prévia da mensagem</span>
+                <span class="text-[11px] text-brand-silver">(54) 99630-1181</span>
+              </div>
+              <pre id="messagePreview" class="mt-4 text-xs sm:text-sm text-brand-silver whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+            <p class="text-[11px] text-brand-silver/70 mt-6">
+              Ao clicar em enviar, o WhatsApp abrirá com a mensagem pronta para revisão.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-brand-silver/15 bg-brand-graphite py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-brand-silver">
+      <div>
+        <strong class="text-white">LORENZETI — Soluções Elétricas</strong> • Luan Eletricista
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>Nova Prata/RS e Região</span>
+        <span>•</span>
+        <a href="tel:+5554996301181" class="text-brand-goldLight hover:underline">(54) 99630-1181</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '5554996301181';
+
+      // Menu mobile
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      // Fallback SVG para o avatar circular caso a imagem local não carregue
+      const avatarImg = document.getElementById('luanAvatarImg');
+      const avatarFallback = document.getElementById('luanAvatarFallback');
+      if (avatarImg && avatarFallback) {
+        const showFallback = () => {
+          avatarImg.classList.add('hidden');
+          avatarFallback.classList.remove('hidden');
+        };
+        avatarImg.addEventListener('error', showFallback);
+        if (avatarImg.complete && avatarImg.naturalWidth === 0) {
+          showFallback();
+        }
+      }
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Animação de entrada por interseção
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Formulário de orçamento e prévia em tempo real
+      const form = document.getElementById('quoteForm');
+      const nameInput = document.getElementById('clientName');
+      const cityInput = document.getElementById('clientCity');
+      const areaSelect = document.getElementById('serviceArea');
+      const urgencySelect = document.getElementById('urgency');
+      const detailsInput = document.getElementById('details');
+      const previewEl = document.getElementById('messagePreview');
+      const feedbackEl = document.getElementById('feedbackMsg');
+      const copyBtn = document.getElementById('copyBtn');
+
+      function buildMessage() {
+        const nome = nameInput.value.trim() || 'Não informado';
+        const cidade = cityInput.value.trim() || 'Nova Prata/RS e Região';
+        const area = areaSelect.value;
+        const urgencia = urgencySelect.value;
+        const detalhes = detailsInput.value.trim() || 'Gostaria de mais informações e orçamento.';
+
+        return [
+          'Olá Luan, vim pelo site da *Lorenzeti — Soluções Elétricas*.',
+          '',
+          `*Nome:* ${nome}`,
+          `*Cidade/Localidade:* ${cidade}`,
+          `*Serviço:* ${area}`,
+          `*Urgência:* ${urgencia}`,
+          `*Detalhes:* ${detalhes}`
+        ].join('\n');
+      }
+
+      function updatePreview() {
+        previewEl.textContent = buildMessage();
+      }
+
+      [nameInput, cityInput, areaSelect, urgencySelect, detailsInput].forEach((el) => {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+
+      // Seleção rápida a partir dos cards de serviços
+      document.querySelectorAll('.select-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const service = btn.getAttribute('data-select-service');
+          if (service) {
+            areaSelect.value = service;
+            updatePreview();
+            document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+            nameInput.focus();
+          }
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const message = buildMessage();
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        feedbackEl.textContent = 'Abrindo o WhatsApp com a mensagem formatada...';
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const text = buildMessage();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => {
+              feedbackEl.textContent = 'Mensagem copiada para a área de transferência.';
+            });
+            return;
+          }
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          document.body.removeChild(helper);
+          feedbackEl.textContent = 'Mensagem copiada para a área de transferência.';
+        } catch (err) {
+          feedbackEl.textContent = 'Não foi possível copiar automaticamente.';
+        }
+      });
+
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
